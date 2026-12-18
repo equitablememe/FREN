@@ -1,5 +1,5 @@
-const CACHE = 'fren-mobile-shell-v1';
-const SHELL = ['./', './index.html', './styles.css', './app.js', './domain.js', './icon.svg', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
+const CACHE = 'fren-mobile-shell-v2';
+const SHELL = ['./', './index.html', './styles.css', './app.js', './domain.js', './icon.svg', './icon-192.png', './icon-512.png', './manifest.webmanifest', './fren-session-card.txt'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL))));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', event => {

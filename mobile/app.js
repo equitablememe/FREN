@@ -1,4 +1,4 @@
-import {emptyState, newNotebook, newEntry, validateState, toBrief, backup, mergeBackup, NotebookStore, discipline} from './domain.js';
+import {emptyState, newNotebook, newEntry, validateState, toBrief, backup, mergeBackup, NotebookStore, discipline, MAX_BACKUP_FILE_BYTES} from './domain.js';
 const $ = id => document.getElementById(id);
 const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels = {observation:'Observation', evidence:'Evidence · reported', inference:'Inference', hypothesis:'Hypothesis · open', contradiction:'Contradiction', unknown:'Unknown', lead:'Lead', next_action:'Next step'};
@@ -108,7 +108,7 @@ $('export-brief').addEventListener('click', () => { const n = current(); if(n) {
 $('import-file').addEventListener('change', async event => {
   try {
     const file = event.target.files[0]; if (!file) return;
-    if (file.size > 1024*1024) throw new Error('Choose a backup smaller than 1 MB.');
+    if (file.size > MAX_BACKUP_FILE_BYTES) throw new Error('Choose a backup of 2 MB or less.');
     const result = mergeBackup(state, JSON.parse(await file.text()));
     if (result.added) commit(result.state);
     toast(result.added ? `Added ${result.added} notebook(s).` : 'These notebooks are already here.');
