@@ -1,5 +1,8 @@
 // Browser-independent notebook contract. No model, transport, or adjudication.
 export const VERSION = 1;
+export const MAX_STATE_BYTES = 900000;
+// Pretty-printed backups have extra whitespace beyond the compact storage limit.
+export const MAX_BACKUP_FILE_BYTES = 2 * 1024 * 1024;
 export const KINDS = ['observation', 'evidence', 'inference', 'hypothesis', 'contradiction', 'unknown', 'lead', 'next_action'];
 export function uid(random = globalThis.crypto) {
   if (typeof random?.randomUUID === 'function') return random.randomUUID();
@@ -34,7 +37,7 @@ export function newEntry({kind, text, source = '', test = ''}) {
 }
 export function validateState(raw) {
   if (!raw || raw.schema_version !== VERSION || !Number.isSafeInteger(raw.revision) || raw.revision < 0 || !Array.isArray(raw.notebooks) || raw.notebooks.length > 200) throw new Error('Unsupported or damaged FREN mobile notebook file.');
-  if (new TextEncoder().encode(JSON.stringify(raw)).byteLength > 900000) throw new Error('Notebook storage is full (900 KB). Export a backup before continuing in a new browser profile.');
+  if (new TextEncoder().encode(JSON.stringify(raw)).byteLength > MAX_STATE_BYTES) throw new Error('Notebook storage is full (900 KB). Export a backup before continuing in a new browser profile.');
   const ids = new Set();
   let entryCount = 0;
   const checkId = value => {
